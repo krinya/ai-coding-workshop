@@ -21,7 +21,7 @@ the big screen. The slides' timing and wording are in [the speaker notes](../sli
 
 ## On stage
 
-1. **Decide** (slides 20–24, ~20 min; slide 23 shows what is ready and what each ticket adds). Open
+1. **Decide** (slides 20–25, ~20 min; slide 23 shows where we start, slide 24 what each ticket adds). Open
    each `decision` ticket (#5–#10) on the screen, read the options and the recommendation, show of
    hands. Write the comment and close it:
 
@@ -29,7 +29,7 @@ the big screen. The slides' timing and wording are in [the speaker notes](../sli
    Decision: B — enough to cook from, and we keep the original text.
    ```
 
-2. **Start the session** (slide 25). Open Claude Code in the repo and paste the orientation prompt.
+2. **Start the session** (slide 26). Open Claude Code in the repo and paste the orientation prompt.
    Read its five bullets with the room; correct it if it got a decision wrong.
 
    ```
@@ -42,16 +42,16 @@ the big screen. The slides' timing and wording are in [the speaker notes](../sli
    ticket adds, and the order you will build them in. Don't change any code yet.
    ```
 
-3. **Build** (slides 26–27, ~40 min). One ticket at a time, in order:
+3. **Build** (slides 27–28, ~40 min). One ticket at a time, in order:
 
    > Implement issue #12. Read the decision comments on the linked tickets first. Write the tests
    > first, run them and see them fail, then make them pass. Run make check and fix anything it
    > reports.
 
    Then #13 (the main one: paste → format → preview), then #14. #15 if time allows. Narrate while it
-   works; slide 27 is the map.
+   works; slide 28 is the map.
 
-4. **Try and refine** (slides 28–30, ~30 min). Sign in as `demo`, paste the Dutch recipe, check
+4. **Try and refine** (slides 29–31, ~30 min). Sign in as `demo`, paste the Dutch recipe, check
    the grams and millilitres. Then the room picks one `refine-menu` ticket (#16–#20).
 
 5. **Close the loop.** Tick the boxes on #21. The closed tickets, with their comments, are the
