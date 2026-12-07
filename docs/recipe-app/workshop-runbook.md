@@ -21,23 +21,23 @@ the big screen. The slides' timing and wording are in [the speaker notes](../sli
 
 ## On stage
 
-1. **Decide** (slides 19–22, ~20 min). Open each `decision` ticket (#5–#10) on the screen, read the
+1. **Decide** (slides 19–23, ~20 min; slide 22 shows what is ready and what each ticket adds). Open each `decision` ticket (#5–#10) on the screen, read the
    options and the recommendation, show of hands. Write the comment and close it:
 
    ```
    Decision: B — enough to cook from, and we keep the original text.
    ```
 
-2. **Build** (slides 23–24, ~40 min). In Claude Code, one ticket at a time, in order:
+2. **Build** (slides 24–25, ~40 min). In Claude Code, one ticket at a time, in order:
 
    > Implement issue #12. Read the decision comments on the linked tickets first. Write the tests
    > first, run them and see them fail, then make them pass. Run make check and fix anything it
    > reports.
 
    Then #13 (the main one: paste → format → preview), then #14. #15 if time allows. Narrate while it
-   works; slide 24 is the map.
+   works; slide 25 is the map.
 
-3. **Try and refine** (slides 25–27, ~30 min). Sign in as `demo`, paste the Dutch recipe, check
+3. **Try and refine** (slides 26–28, ~30 min). Sign in as `demo`, paste the Dutch recipe, check
    the grams and millilitres. Then the room picks one `refine-menu` ticket (#16–#20).
 
 4. **Close the loop.** Tick the boxes on #21. The closed tickets, with their comments, are the
