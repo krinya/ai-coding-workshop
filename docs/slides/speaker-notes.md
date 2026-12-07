@@ -37,7 +37,7 @@ Welcome everyone. *(Show of hands: who has used ChatGPT or another AI chat? Who 
 
 ### 2. What we'll do today
 
-Here's the plan for our two hours, in six parts. The first three are me talking, about 25 minutes: what AI is and what it's bad at, how to work with something that is sometimes wrong, and what we're building today. Then we build one app together, live. I type, you decide: which idea, what goes in the plan, what to change. While it builds, I'll show you what it's doing. And at the end we try the app, improve it, and see how it would go online.
+Here's the plan for our two hours, in six parts. The first three are me talking, about 25 minutes: what AI is, where it shines and what it's bad at; how to work with something that is sometimes wrong; and what we're building today — a recipe collector, and what is already built under it. Then we build it together, live. I type, you decide: the open questions are GitHub tickets, you vote, and I hand the tickets to the AI. While it builds, I'll show you what it's doing. And at the end we try the app, improve it, and see how it would go online.
 
 ### 3. What used to take me a year, I now do in 1–3 days.
 
@@ -45,19 +45,19 @@ Let me start with why I'm here. Projects that used to take me a year, I now fini
 
 ### 4. An LLM is autocomplete that read almost everything.
 
-*(Before you talk: ask the room to finish the sentence "The cat sat on the…" out loud. Most will say "mat".)* You just did what an LLM does. A large language model does one thing: given some text, it guesses the next word. Then it adds that word and guesses again, and again. You know this from your phone's keyboard. The difference is scale: it has read a huge part of everything people have written — books, websites, and a lot of code. That one trick, done at that scale, writes essays, answers questions and writes software.
+*(Before you talk: ask the room to finish the sentence "The cat sat on the…" out loud. Most will say "mat".)* You just did what an LLM does. A large language model does one thing: given some text, it guesses the next word. Then it adds that word and guesses again, and again. You know this from your phone's keyboard. The difference is scale: it has read a huge part of everything people have written — books, websites, and a lot of code. That one trick, done at that scale, writes essays, answers questions and writes software. And it has a consequence for how you talk to it: it gives you the most likely answer — the average of everything it has read. Ask a vague question and you get the average answer, the one that fits most people. Ask precisely — who it's for, what it must do, what it must never do — and you get *your* answer. Most of today is about asking precisely.
 
 ### 5. It picks the likely word — not the true one.
 
 *(Statement slide — say it and pause.)* This one sentence explains both halves of today: why it's so good, and why it always sounds sure even when it's wrong.
 
-### 6. Coding is where AI shines.
+### 6. AI could do most office work. So far it does a third, at most.
 
-Why coding in particular? An app is just thousands of lines of written instructions, and writing text is exactly what a language model is best at. And here's the part people miss: unlike an essay, code can be checked. You can run it and see whether it works. A guess you can check is a guess you can fix. That's why coding is where AI has moved fastest.
+This is research from Anthropic, published in March: for each group of jobs, how much of the work AI could do in theory (the grey bar), and how much people actually use it for today (the orange bar). Two things to see. First, the grey bars are long: in office, finance, legal and computer jobs, AI could in theory do around 90% of the tasks. Second, the orange bars are much shorter — at most about a third. And the longest orange bar is computer and math: coding is where people really use it. Down at the bottom, construction: almost nothing, in theory or in practice. The gap between the two bars is what this workshop is about: what it takes to turn "could" into "does", safely. And why is computer work the furthest along? That's the next slide. *(Data: Anthropic, March 2026, as charted by The Independent.)*
 
-### 7. AI could do most office work. So far it does a third, at most.
+### 7. Coding is one of the places where AI shines.
 
-This is research from Anthropic, published in March: for each group of jobs, how much of the work AI could do in theory (the grey bar), and how much people actually use it for today (the orange bar). Two things to see. First, the grey bars are long: in office, finance, legal and computer jobs, AI could in theory do around 90% of the tasks. Second, the orange bars are much shorter — at most about a third. And the longest orange bar is computer and math: coding is where people really use it. Down at the bottom, construction: almost nothing, in theory or in practice. The gap between the two bars is what this workshop is about: what it takes to turn "could" into "does", safely. *(Data: Anthropic, March 2026, as charted by The Independent.)*
+Why coding in particular? An app is just thousands of lines of written instructions, and writing text is exactly what a language model is best at. And here's the part people miss: unlike an essay, code can be checked. You can run it and see whether it works. A guess you can check is a guess you can fix. That's why coding is one of the places where AI has moved fastest — the chart we just saw shows it.
 
 ### 8. From chat window to colleague, in four years
 
@@ -107,7 +107,7 @@ You could just ask an AI to "make me an app", and it would. It works — the fir
 
 This is the heart of it. You describe what you want. The AI writes the code. Then the automatic checks run, in seconds — the main one is tests — you'll see them at work in a few minutes. The AI reads what they found and fixes it. Without the starter kit, the loop stops after step 2: the AI writes something and you find out later whether it works. With it, steps 2 to 4 repeat on their own until everything is green. Then it opens the page to look at it, a second AI reviews the changes, and you decide.
 
-## Part 4 — Plan and send
+## Part 4 — Decide and send
 
 ### 19. A good plan is half the app.
 
