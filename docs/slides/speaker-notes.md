@@ -3,25 +3,31 @@
 What to say on each slide. The slides: [index.html](index.html) (open in a browser) or [the PDF](ai-coding-workshop.pdf).
 
 The talk starts wide and zooms in: what AI is (Part 1), why it needs checking (Part 2), then the web app we
-build today (Part 3). The slides carry only a few words; the explanation is here.
+build today (Part 3). Then we build one app live: I drive the laptop and Claude Code, the room makes every
+decision — which idea, what goes in the plan, what to change. Nobody needs a laptop or any setup. The slides
+carry only a few words; the explanation is here.
 
 ## Timing (2 hours)
 
 | Block | Slides | Time |
 |---|---|---|
 | Talk: big picture, the problem, what we build | 1–18 | ~25 min |
-| Plan, ideas, **live demo** | 19–22 | ~10 min |
-| People write and send their plan | 23–24 | ~10 min |
-| While it builds: one slide, then help people | 25 | ~3 min talk, then walk around (~40 min) |
-| Look, refine, show & tell, going online | 26–30 | ~30 min |
+| The room picks an idea and decides the plan; I send it | 19–23 | ~20 min |
+| While it builds: one slide, then narrate the screen and take questions | 24 | ~40 min |
+| Look, refine with the room's changes, going online | 25–29 | ~30 min |
 
-**Cut point: slide 24.** After people press enter, the AI works for several minutes; slide 25 shows people
-what is happening on their screen. Slide 26 sends everyone back to their screens.
+**Cut point: slide 23.** After I press enter, the AI works for several minutes; slide 24 explains what is
+happening on the screen. Slide 25 brings everyone back to the app.
 
-Big one-sentence slides (5, 10, 22, 26) take about 20 seconds: say the line, pause, move on.
+Big one-sentence slides (5, 11, 23, 25) take about 20 seconds: say the line, pause, move on.
 
 The small grey line at the top of each slide (“Part 2 of 6 · The problem”) only shows where we are in the
 talk; the big line is the slide’s title.
+
+**Before the workshop:** the starter running (`make up`), Claude Code open in the project, http://localhost:5173
+open in the browser, terminal font large. The project's `.claude/settings.json` lets Claude Code run `make`,
+`uv`, `npm`, `docker` and the browser without asking, so the build does not stop on approval prompts. Have a
+second copy where you already built a guestbook, in case the live build stalls.
 
 ## Part 1 — The big picture
 
@@ -31,7 +37,7 @@ Welcome everyone. *(Show of hands: who has used ChatGPT or another AI chat? Who 
 
 ### 2. What we'll do today
 
-Here's the plan for our two hours, in six parts. The first three are me talking, about 25 minutes: what AI is and what it's bad at, how to work with something that is sometimes wrong, and what we're building today. Then it's your turn: you write a plan and hand it to the AI. While it builds, I'll show you what it's doing on your screen. And at the end you try your app, improve it, and show it to the rest of us.
+Here's the plan for our two hours, in six parts. The first three are me talking, about 25 minutes: what AI is and what it's bad at, how to work with something that is sometimes wrong, and what we're building today. Then we build one app together, live. I type, you decide: which idea, what goes in the plan, what to change. While it builds, I'll show you what it's doing. And at the end we try the app, improve it, and see how it would go online.
 
 ### 3. What used to take me a year, I now do in 1–3 days.
 
@@ -49,41 +55,41 @@ Let me start with why I'm here. Projects that used to take me a year, I now fini
 
 Why coding in particular? An app is just thousands of lines of written instructions, and writing text is exactly what a language model is best at. And here's the part people miss: unlike an essay, code can be checked. You can run it and see whether it works. A guess you can check is a guess you can fix. That's why coding is where AI has moved fastest.
 
-### 7. From chat window to colleague, in four years
+### 7. AI could do most office work. So far it does a third, at most.
+
+This is research from Anthropic, published in March: for each group of jobs, how much of the work AI could do in theory (the grey bar), and how much people actually use it for today (the orange bar). Two things to see. First, the grey bars are long: in office, finance, legal and computer jobs, AI could in theory do around 90% of the tasks. Second, the orange bars are much shorter — at most about a third. And the longest orange bar is computer and math: coding is where people really use it. Down at the bottom, construction: almost nothing, in theory or in practice. The gap between the two bars is what this workshop is about: what it takes to turn "could" into "does", safely. *(Data: Anthropic, March 2026, as charted by The Independent.)*
+
+### 8. From chat window to colleague, in four years
 
 Look how fast this went. A few years ago most of us met AI in a chat window: you ask, it answers, and you still do all the work. Then people started asking it for code: it writes it in the chat, you copy it somewhere and hope it works. Now we have agents. An agent is the same LLM, but given tools — it can open files, write them, run them, read the errors — and allowed to keep going until the job is done. It isn't a chat window any more; it's a colleague working in the same project. That's what we use today.
 
-### 8. What AI is bad at
+### 9. What AI is bad at
 
 Before we trust it with anything, know its weak spots — and notice they all come from "it picks the likely word". Hallucination: it can be confidently wrong — invent a setting that doesn't exist, or say "it's done" when it isn't. Drift: on a long task it slowly moves away from what you asked. Context rot: the longer the conversation, the less weight it gives the rules you set at the start. And untested code: it writes something that never actually ran, or that only ran on your laptop. None of this shows up in a chat demo. All of it shows up in a real project.
 
-### 9. Imagine ten expert colleagues who do exactly what you ask.
+### 10. Imagine ten expert colleagues who do exactly what you ask.
 
 Here's how I think about working with it. Imagine ten expert colleagues. Brilliant, fast, never tired. But they do exactly what you ask — nothing more. If you say "make me a booking page", they'll each guess: which tools, which fields, who can see what. Ten experts, ten different apps, and probably none of them is the one you had in mind. If you say who books what, what must never happen, and how to prove it works — you get the app you wanted. Whatever you leave out, they decide for you.
 
 ## Part 2 — The problem
 
-### 10. We don't trust the AI more. We check it more.
+### 11. We don't trust the AI more. We check it more.
 
 *(Statement slide.)* So: a fast, literal colleague who is sometimes confidently wrong. How do you work with that? Not by trusting it more. By checking it more — automatically.
 
-### 11. Developers met these problems long ago, and built tools for them.
+### 12. Developers met these problems long ago, and built tools for them.
 
 Good news — these aren't new problems. Human developers hallucinate too; we call it "I was sure that function existed". We drift, we forget, and "it works on my machine" is a decades-old joke. So the software world built tools for exactly this. Against hallucination: checkers and tests that verify every claim by running it. Against drift: a written plan and tests written first — a target that doesn't move. Against context rot: a rulebook in a file that it rereads. Against untested code: a standard box the app runs in, the same on every laptop.
 
-### 12. Developers set the stage. AI fills in the gaps.
+### 13. Developers set the stage. AI fills in the gaps.
 
 And that changes what the job is. Less typing, more of this: set up the environment — the checks, the rules, the tools. Write the plan in as much detail as you can. Then the AI writes the code, checking as it goes, and you look, judge and decide. The plan and the checks are the job now. The typing isn't. Today I've done the first step for you — the environment is ready. You'll do the rest.
 
 ## Part 3 — What we build today
 
-### 13. Let's build a real web app. Together, with AI.
+### 14. Let's build a real web app. Together, with AI.
 
-So instead of talking about AI, we build something with it. A real web app that runs in your browser, with a page, a server behind it and a database. You bring the idea; the AI does the typing; and together we check that it really works.
-
-### 14. Today: from the big picture to your own app
-
-Here's where we are. We've done the big picture and the problem. Now we zoom in: what a web app is, and how the AI builds one safely. Then you plan your app and send it. While it builds, I'll show you how the checks work. Then back to your screens.
+So instead of talking about AI, we build something with it. A real web app that runs in a browser, with a page, a server behind it and a database. We've done the big picture and the problem; now we zoom in: what a web app is, and how the AI builds one safely. Then you decide what we build, the AI does the typing, and together we check that it really works.
 
 ### 15. A website shows you something. A web app does something for you.
 
@@ -99,70 +105,60 @@ You could just ask an AI to "make me an app", and it would. It works — the fir
 
 ### 18. The AI works inside the safety net.
 
-This is the heart of it. You describe what you want. The AI writes the code. Then the automatic checks run, in seconds — the main one is tests — you'll see them at work in the demo. The AI reads what they found and fixes it. Without the starter kit, the loop stops after step 2: the AI writes something and you find out later whether it works. With it, steps 2 to 4 repeat on their own until everything is green. Then it opens the page to look at it, a second AI reviews the changes, and you decide.
+This is the heart of it. You describe what you want. The AI writes the code. Then the automatic checks run, in seconds — the main one is tests — you'll see them at work in a few minutes. The AI reads what they found and fixes it. Without the starter kit, the loop stops after step 2: the AI writes something and you find out later whether it works. With it, steps 2 to 4 repeat on their own until everything is green. Then it opens the page to look at it, a second AI reviews the changes, and you decide.
 
 ## Part 4 — Plan and send
 
 ### 19. A good plan is half the app.
 
-Now the most important skill of the day: the plan. Remember the ten colleagues. A good plan answers four things. What: who uses it, what they can do, what "done" looks like. With what: the tools — the database, email, AI. How: the rules — who may see or change what, and what must never happen. And proof: which tests to write first. Every detail you decide is one the AI doesn't have to guess.
+Now the most important skill of the day: the plan — and you write it, out loud. Remember the ten colleagues. A good plan answers four things. What: who uses it, what they can do, what "done" looks like. With what: does it need the database, email, AI? How: the rules — who may see or change what, and what must never happen. And proof: how will we know it works, in plain words — "my message is still there after a refresh". The AI turns each of those sentences into a test. Every answer you give is one the AI doesn't have to guess. *(Type the room's answers into a plan file on the big screen as they come.)*
 
 ### 20. Changing your mind later costs more. With AI too.
 
-One more thing before you write. Changing something big later is much harder than deciding it at the start. Moving a wall on the drawing takes an eraser; moving it after the house is built means walls, wiring and plumbing. With AI it's the same: switching the login method of a finished app touches dozens of files, the database and every test. AI makes building fast. It doesn't make rebuilding free. So decide the big things now: who logs in, and where the data lives.
+One more thing before we decide. Changing something big later is much harder than deciding it at the start. Moving a wall on the drawing takes an eraser; moving it after the house is built means walls, wiring and plumbing. With AI it's the same: switching the login method of a finished app touches dozens of files, the database and every test. AI makes building fast. It doesn't make rebuilding free. So decide the big things now: who logs in, and where the data lives.
 
 ### 21. Ideas to get you started
 
-If you don't have an idea yet, pick one of these. Start with the guestbook if you're unsure — it's the simplest. The quiz and the notes use the AI. The stretch one also sends email. The best projects, though, come from your own work: a small annoying task you'd like a tool for.
+Here are four we could build. The guestbook is the simplest. The quiz and the notes use the AI. The stretch one also sends email. The best projects, though, come from your own work: a small annoying task you'd like a tool for. *(Take suggestions, then a show of hands. If the room can't decide in a minute, take the guestbook.)*
 
-### 22. Watch it build. — the live demo (~5 min)
+### 22. Together: plan it, send it.
 
-*(Statement slide stays up while you switch to the terminal.)* Before you write yours, watch me do it once.
+Now we put it together. You voted for the idea. Now the plan: I ask the four questions from before — what, with what, how, proof — and type your answers on the screen. Push back on each other: "who can delete a message?" is exactly the kind of question the AI would otherwise answer for us. When the plan reads right, I paste it into Claude Code and press enter. *(About 10–15 minutes. End the plan with: "Write the tests first, run them and see them fail, then make them pass. Run make check and fix anything it reports.")*
 
-**Before the workshop:** have the starter running (`make up`), Claude Code open in the project, and http://localhost:5173 open in the browser. Make the terminal font large.
+### 23. Press enter. Let it work.
 
-**The prompt to paste:**
+*(The cut point.)* Sent. The AI is now working on our app, and that takes a while. One more slide, about what's happening on the screen right now.
 
-> Add a greeting box to the page: I type a name, press the button, and the page shows "Hello, <name>!". The backend makes the greeting. Write the test first, run it and see it fail, then make it pass. Run make check and fix anything it reports.
+**While it works, narrate:** "It's reading the rulebook… now it wrote the tests… they fail — good, that's what we want… now it writes the code… the checks run… one failed, it's reading the error, fixing it… green."
 
-**While it works, narrate:** "It's reading the rulebook… now it wrote the test… the test fails — good, that's what we want… now it writes the code… the checks run… one failed, it's reading the error, fixing it… green." Then switch to the browser, refresh, type a name from the room, and press the button.
-
-**If it's slow or fails:** say so — "this is exactly why the checks exist" — and switch to a copy where you ran the same prompt before the workshop (have it ready in a second folder or branch). Don't debug on stage.
-
-### 23. Your turn: plan it, send it.
-
-Your turn. Get your own copy of the starter from GitHub. Write your plan — what, with what, how, and the proof — in plain words. Paste it into Claude Code and press enter. Then let it work: it will write, run the checks and fix things on its own for a while. Take five or ten minutes for the plan; I'll walk around and help.
-
-### 24. Press enter. Let it work.
-
-*(The cut point — wait here until most people have sent their plan.)* Sent? Good. The AI is now working on your app, and that takes a while. Don't sit and watch it type. One more slide, about what's happening on your screen right now.
+**If it's slow or stalls:** say so — "this is exactly why the checks exist" — and switch to the copy you built before the workshop. Don't debug on stage.
 
 ## Part 5 — While it builds
 
-### 25. What your AI is doing right now
+### 24. What the AI is doing right now
 
-This is what's happening on your screen while we talk. First it reads the house rules — a file in the project called CLAUDE.md, like the onboarding handbook you give a new colleague; it rereads it every time, so it doesn't forget the rules. Then it writes the tests — your proof, written down — and runs them before anything is built. They fail. That's good: red means the test works and the feature isn't there yet. Then it writes the code and runs the checks. When a check finds a mistake, it points at the exact file and line, and the AI reads that and fixes it — this loop can go round several times. When everything is green, it opens the page in a browser and looks at it. Finally a second AI, which only sees the changes, reviews them with fresh eyes. *(Ask: which step is yours on? Then stop talking and walk around to help.)*
+This is what's happening on the screen while we talk. First it reads the house rules — a file in the project called CLAUDE.md, like the onboarding handbook you give a new colleague; it rereads it every time, so it doesn't forget the rules. Then it writes the tests — your proof, written down — and runs them before anything is built. They fail. That's good: red means the test works and the feature isn't there yet. Then it writes the code and runs the checks. When a check finds a mistake, it points at the exact file and line, and the AI reads that and fixes it — this loop can go round several times. When everything is green, it opens the page in a browser and looks at it. Finally a second AI, which only sees the changes, reviews them with fresh eyes. *(Ask: which step is it on? Then switch to the terminal, narrate it, and take questions while it works.)*
 
 ## Part 6 — Look and refine
 
-### 26. Your app is ready. Now look at it like a user.
+### 25. Our app is ready — or nearly. Now look at it like a user.
 
-*(Statement slide — puts everyone back on their screens.)*
+*(Statement slide — switch to the browser. If the build isn't finished, say so; "nearly" is the honest word.)*
 
-### 27. Try it on your laptop.
+### 26. Try it on the laptop.
 
-Your AI has probably started the app already; if not, this is how. `make up` starts all three rooms in Docker — the dining room, the kitchen and the pantry. Open localhost:5173 in your browser: that's your app. Ask for a small change, like "make the button blue", and watch the page reload by itself. One thing to know: "localhost" means *this computer*. Nobody else can open that address — your neighbour can't, your phone can't. We'll fix that at the end.
+The AI has probably started the app already; if not, this is how. `make up` starts all three rooms in Docker — the dining room, the kitchen and the pantry. Open localhost:5173 in the browser: that's our app. Now you call a small change, like "make the button blue", and watch the page reload by itself. One thing to know: "localhost" means *this computer*. Nobody else can open that address — not you, not your phone. We'll come back to that at the end.
 
-### 28. Look, try, refine.
+### 27. Look, try, refine.
 
-Open your app and try it like a user would: does it do what you planned? Ask for one change at a time, as concretely as you wrote your plan — "make it look good on a phone", not "make it nicer". If something breaks, don't describe the symptom: tell it "the check fails — fix the first error" and let the checker explain. Before you call it done, ask the reviewer for a second opinion. Then we'll show each other what we made — and what surprised us.
+Let's try it like a user would: does it do what we planned? *(Ask the room to tell you what to click and type.)* Then you call the changes, one at a time, as concretely as the plan — "make it look good on a phone", not "make it nicer". If something breaks, don't describe the symptom: "the check fails — fix the first error", and let the checker explain. Before we call it done, the reviewer gives a second opinion, and you decide: done, or one more change?
 
-### 29. Put it online: same box, different computer.
+### 28. Put it online: same box, different computer.
 
-*(After show & tell, before the closing slide.)* Last question: how do other people use your app? On your laptop it's three boxes in Docker, and only you can see it. To put it online, we pack it into one box — the page built once, served by the kitchen — and give it a real database in the cloud. I use Azure; any place that runs Docker works the same way. Then you get a real https address that anyone can open, on any phone. *(If you deployed a demo before the workshop: show its address — or a QR code — and let people open it on their phones.)* The steps are written down in the repo, in docs/deploy-azure.md, and you can ask the AI to follow them. Expect about an hour the first time. And it costs a little money while it runs, so delete it when you're done.
+*(After refining, before the closing slide.)* Last question: how do other people use our app? On my laptop it's three boxes in Docker, and only I can see it. To put it online, we pack it into one box — the page built once, served by the kitchen — and give it a real database in the cloud. I use Azure; any place that runs Docker works the same way. Then you get a real https address that anyone can open, on any phone. *(If you deployed a demo before the workshop: show its address — or a QR code — and let people open it on their phones.)* The steps are written down in the repo, in docs/deploy-azure.md, and you can ask the AI to follow them. Expect about an hour the first time. And it costs a little money while it runs, so delete it when you're done.
 
 **Before the workshop, if you want to show a live one:** follow docs/deploy-azure.md for a small demo app (about $18/month while it exists: database ~$13, registry ~$5, the app itself almost free when idle). Run `az containerapp update … --min-replicas 1` before the session so the first visitor doesn't wait 10–20 seconds. Afterwards: `az group delete -n <resource group>`.
 
-### 30. The skill is no longer typing code.
+### 29. The skill is no longer typing code.
 
 If you remember one thing: the bottleneck has moved. Typing code is now the easy part. What matters is setting up the environment, describing exactly what you want, and having a way to check that you got it — that's what the starter kit gives you. The repository stays online, so you can keep building after today. Thank you!

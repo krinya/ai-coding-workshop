@@ -231,6 +231,7 @@ th { font-weight: 600; }
   @page { size: 1920px 1080px; margin: 0; }
   html, body { background: none; }
   .deck section { display: flex !important; position: relative; transform: none !important; break-after: page; }
+  .deck section:last-child { break-after: auto; }
   .counter { display: none; }
   .rise { animation: none; }
 }
@@ -254,11 +255,11 @@ th { font-weight: 600; }
 <p class="step-num rise" style="--i:0">1</p><p class="title rise" style="--i:0">The big picture</p><p class="text rise" style="--i:0">What AI is, and what it’s bad at.</p>
 <p class="step-num rise" style="--i:1">2</p><p class="title rise" style="--i:1">The problem</p><p class="text rise" style="--i:1">How to work with something that is sometimes wrong.</p>
 <p class="step-num rise" style="--i:2">3</p><p class="title rise" style="--i:2">What we build today</p><p class="text rise" style="--i:2">A web app, and the starter kit under it.</p>
-<p class="step-num rise" style="--i:3">4</p><p class="title rise" style="--i:3">Plan and send</p><p class="text rise" style="--i:3">You write a plan and hand it to the AI.</p>
-<p class="step-num rise" style="--i:4">5</p><p class="title rise" style="--i:4">While it builds</p><p class="text rise" style="--i:4">What the AI is doing on your screen.</p>
-<p class="step-num rise" style="--i:5">6</p><p class="title rise" style="--i:5">Look and refine</p><p class="text rise" style="--i:5">You try your app, improve it and show it.</p>
+<p class="step-num rise" style="--i:3">4</p><p class="title rise" style="--i:3">Plan and send</p><p class="text rise" style="--i:3">You decide the plan. I hand it to the AI.</p>
+<p class="step-num rise" style="--i:4">5</p><p class="title rise" style="--i:4">While it builds</p><p class="text rise" style="--i:4">What the AI is doing on the screen.</p>
+<p class="step-num rise" style="--i:5">6</p><p class="title rise" style="--i:5">Look and refine</p><p class="text rise" style="--i:5">We try the app and improve it together.</p>
 </div>
-<p class="lead">First I talk, for about 25 minutes. Then you build.</p>
+<p class="lead">First I talk, for about 25 minutes. Then we build — you call the shots.</p>
 </section>
 <section id="right-hands" class="dark">
 <p class="part">Part 1 of 6 · The big picture</p>
@@ -302,6 +303,22 @@ th { font-weight: 600; }
 <div class="card rise" style="--i:2; padding:40px"><p class="label">And code can be checked</p><p class="text">Run it, and you know if it works.</p></div>
 </div>
 <p class="lead">A guess you can check is a guess you can fix.</p>
+</section>
+<section id="exposure">
+<p class="part">Part 1 of 6 · The big picture</p>
+<h2>AI could do most office work.<br>So far it does a third, at most.</h2>
+<div class="mid" style="display:flex; flex-direction:column; gap:14px">
+<div style="display:flex; gap:40px; font-size:26px; color:#4A5568; margin-bottom:6px; padding-left:400px"><span><i style="display:inline-block; width:22px; height:22px; background:#E8743B; border-radius:4px; vertical-align:-3px; margin-right:10px"></i>Used today</span><span><i style="display:inline-block; width:22px; height:22px; background:#D5DBE6; border-radius:4px; vertical-align:-3px; margin-right:10px"></i>Could do, in theory</span></div>
+<div class="rise" style="--i:0; display:flex; align-items:center; gap:24px"><p style="width:376px; font-size:30px; font-weight:700; color:#14213D">Computer &amp; math</p><div style="position:relative; width:1000px; height:40px"><div style="position:absolute; inset:0 auto 0 0; width:940px; background:#D5DBE6; border-radius:8px"></div><div style="position:absolute; inset:0 auto 0 0; width:360px; background:#E8743B; border-radius:8px"></div></div><p style="font-size:26px; color:#4A5568; white-space:nowrap"><b style="color:#B4501C">36%</b> of 94%</p></div>
+<div class="rise" style="--i:1; display:flex; align-items:center; gap:24px"><p style="width:376px; font-size:30px; color:#4A5568">Office &amp; admin</p><div style="position:relative; width:1000px; height:40px"><div style="position:absolute; inset:0 auto 0 0; width:900px; background:#D5DBE6; border-radius:8px"></div><div style="position:absolute; inset:0 auto 0 0; width:340px; background:#E8743B; border-radius:8px"></div></div><p style="font-size:26px; color:#4A5568; white-space:nowrap"><b style="color:#B4501C">34%</b> of 90%</p></div>
+<div class="rise" style="--i:2; display:flex; align-items:center; gap:24px"><p style="width:376px; font-size:30px; color:#4A5568">Business &amp; finance</p><div style="position:relative; width:1000px; height:40px"><div style="position:absolute; inset:0 auto 0 0; width:940px; background:#D5DBE6; border-radius:8px"></div><div style="position:absolute; inset:0 auto 0 0; width:280px; background:#E8743B; border-radius:8px"></div></div><p style="font-size:26px; color:#4A5568; white-space:nowrap"><b style="color:#B4501C">28%</b> of 94%</p></div>
+<div class="rise" style="--i:3; display:flex; align-items:center; gap:24px"><p style="width:376px; font-size:30px; color:#4A5568">Sales</p><div style="position:relative; width:1000px; height:40px"><div style="position:absolute; inset:0 auto 0 0; width:620px; background:#D5DBE6; border-radius:8px"></div><div style="position:absolute; inset:0 auto 0 0; width:270px; background:#E8743B; border-radius:8px"></div></div><p style="font-size:26px; color:#4A5568; white-space:nowrap"><b style="color:#B4501C">27%</b> of 62%</p></div>
+<div class="rise" style="--i:4; display:flex; align-items:center; gap:24px"><p style="width:376px; font-size:30px; color:#4A5568">Legal</p><div style="position:relative; width:1000px; height:40px"><div style="position:absolute; inset:0 auto 0 0; width:890px; background:#D5DBE6; border-radius:8px"></div><div style="position:absolute; inset:0 auto 0 0; width:200px; background:#E8743B; border-radius:8px"></div></div><p style="font-size:26px; color:#4A5568; white-space:nowrap"><b style="color:#B4501C">20%</b> of 89%</p></div>
+<div class="rise" style="--i:5; display:flex; align-items:center; gap:24px"><p style="width:376px; font-size:30px; color:#4A5568">Arts &amp; media</p><div style="position:relative; width:1000px; height:40px"><div style="position:absolute; inset:0 auto 0 0; width:840px; background:#D5DBE6; border-radius:8px"></div><div style="position:absolute; inset:0 auto 0 0; width:190px; background:#E8743B; border-radius:8px"></div></div><p style="font-size:26px; color:#4A5568; white-space:nowrap"><b style="color:#B4501C">19%</b> of 84%</p></div>
+<div class="rise" style="--i:6; display:flex; align-items:center; gap:24px"><p style="width:376px; font-size:30px; color:#4A5568">Management</p><div style="position:relative; width:1000px; height:40px"><div style="position:absolute; inset:0 auto 0 0; width:910px; background:#D5DBE6; border-radius:8px"></div><div style="position:absolute; inset:0 auto 0 0; width:130px; background:#E8743B; border-radius:8px"></div></div><p style="font-size:26px; color:#4A5568; white-space:nowrap"><b style="color:#B4501C">13%</b> of 91%</p></div>
+<div class="rise" style="--i:7; display:flex; align-items:center; gap:24px"><p style="width:376px; font-size:30px; color:#4A5568">Construction</p><div style="position:relative; width:1000px; height:40px"><div style="position:absolute; inset:0 auto 0 0; width:170px; background:#D5DBE6; border-radius:8px"></div><div style="position:absolute; inset:0 auto 0 0; width:4px; background:#E8743B; border-radius:8px"></div></div><p style="font-size:26px; color:#4A5568; white-space:nowrap"><b style="color:#B4501C">0%</b> of 17%</p></div>
+</div>
+<p class="muted" style="font-size:22px">Share of job tasks AI could do vs. what people actually use it for, by occupation group. Data: Anthropic (March 2026), via The Independent.</p>
 </section>
 <section id="three-ways">
 <p class="part">Part 1 of 6 · The big picture</p>
@@ -365,15 +382,7 @@ th { font-weight: 600; }
 <section id="idea" class="accent">
 <p class="part">Part 3 of 6 · What we build today</p>
 <h1 class="mid">Let’s build a real web app.<br>Together, with AI.</h1>
-<p class="lead">You describe what you want. The AI builds it. We check that it really works.</p>
-</section>
-<section id="agenda">
-<p class="part">Part 3 of 6 · What we build today</p>
-<h2>Today: from the big picture to your own app</h2>
-<div class="cards mid" style="gap:20px">
-<div class="card rise" style="--i:0; padding:24px; gap:8px; opacity:0.45;"><p class="step-num">1</p><p class="text" style="font-size:28px">The big picture</p></div><div class="card rise" style="--i:1; padding:24px; gap:8px; opacity:0.45;"><p class="step-num">2</p><p class="text" style="font-size:28px">The problem</p></div><div class="card hi rise" style="--i:2; padding:24px; gap:8px; "><p class="step-num">3</p><p class="text" style="font-size:28px">What we build today</p></div><div class="card rise" style="--i:3; padding:24px; gap:8px; "><p class="step-num">4</p><p class="text" style="font-size:28px">Plan and send</p></div><div class="card rise" style="--i:4; padding:24px; gap:8px; "><p class="step-num">5</p><p class="text" style="font-size:28px">While it builds</p></div><div class="card rise" style="--i:5; padding:24px; gap:8px; "><p class="step-num">6</p><p class="text" style="font-size:28px">Look and refine</p></div>
-</div>
-<p class="lead">We’ve seen the big picture. Now we zoom in.</p>
+<p class="lead">We’ve seen the big picture. Now we zoom in: you decide, the AI builds, we check.</p>
 </section>
 <section id="web-app">
 <p class="part">Part 3 of 6 · What we build today</p>
@@ -426,12 +435,12 @@ th { font-weight: 600; }
 <p class="part">Part 4 of 6 · Plan and send</p>
 <h2>A good plan is half the app.</h2>
 <div class="grid2 mid">
-<div class="card rise" style="--i:0"><p class="label">What</p><p class="text">Who uses it, and what they can do.</p></div>
-<div class="card rise" style="--i:1"><p class="label">With what</p><p class="text">Which tools it uses: database, email, AI.</p></div>
-<div class="card rise" style="--i:2"><p class="label">How</p><p class="text">Who may see or change what.</p></div>
-<div class="card rise" style="--i:3"><p class="label">Proof</p><p class="text">Which tests to write first.</p></div>
+<div class="card rise" style="--i:0"><p class="label">What</p><p class="text">Who uses it, and what can they do?</p></div>
+<div class="card rise" style="--i:1"><p class="label">With what</p><p class="text">Does it need a database, email, AI?</p></div>
+<div class="card rise" style="--i:2"><p class="label">How</p><p class="text">Who may see or change what? What must never happen?</p></div>
+<div class="card rise" style="--i:3"><p class="label">Proof</p><p class="text">How will we know it works? <span class="say">“My message is still there after a refresh.”</span></p></div>
 </div>
-<p class="lead">Every detail you decide is one the AI doesn’t have to guess.</p>
+<p class="lead">You answer, I write it down. Every answer is one the AI doesn’t have to guess.</p>
 </section>
 <section id="decide-early">
 <p class="part">Part 4 of 6 · Plan and send</p>
@@ -451,31 +460,26 @@ th { font-weight: 600; }
 <div class="card rise" style="--i:2"><p class="label">Medium</p><h3>Meeting notes</h3><p class="text">Jot notes; the AI summarises them.</p></div>
 <div class="card rise" style="--i:3"><p class="label">Stretch</p><h3>Weekly digest</h3><p class="text">Collect items, email a weekly summary.</p></div>
 </div>
-<p class="lead">Or bring a small problem from your own work.</p>
-</section>
-<section id="demo" class="accent">
-<p class="part">Part 4 of 6 · Plan and send</p>
-<h1 class="mid">Watch it build.</h1>
-<p class="lead">Live: one small feature, from prompt to working page.</p>
+<p class="lead">Vote: which one do we build? Or suggest a small problem from your own work.</p>
 </section>
 <section id="kickoff" class="accent">
 <p class="part">Part 4 of 6 · Plan and send</p>
-<h2>Your turn: plan it, send it.</h2>
+<h2>Together: plan it, send it.</h2>
 <div class="steps big mid">
-<p class="step-num rise" style="--i:0">1</p><p class="title rise" style="--i:0">Get the starter</p><p class="text rise" style="--i:0">Open the GitHub link and press <span class="gh-btn">Use this template</span></p>
-<p class="step-num rise" style="--i:1">2</p><p class="title rise" style="--i:1">Write your plan</p><p class="text rise" style="--i:1">What, with what, how, proof.</p>
-<p class="step-num rise" style="--i:2">3</p><p class="title rise" style="--i:2">Send it</p><p class="text rise" style="--i:2">Paste it into Claude Code. Press enter.</p>
+<p class="step-num rise" style="--i:0">1</p><p class="title rise" style="--i:0">Pick the idea</p><p class="text rise" style="--i:0">You vote.</p>
+<p class="step-num rise" style="--i:1">2</p><p class="title rise" style="--i:1">Make the plan</p><p class="text rise" style="--i:1">What, with what, how, proof. You decide, I type.</p>
+<p class="step-num rise" style="--i:2">3</p><p class="title rise" style="--i:2">Send it</p><p class="text rise" style="--i:2">I paste it into Claude Code and press enter.</p>
 </div>
 <p class="link"><a href="https://github.com/krinya/ai-coding-workshop">github.com/krinya/ai-coding-workshop</a></p>
 </section>
 <section id="cut" class="accent">
 <p class="part">Part 4 of 6 · Plan and send</p>
 <h1 class="mid">Press enter.<br>Let it work.</h1>
-<p class="lead">While your AI works, we keep going. Peek at your screen now and then.</p>
+<p class="lead">While the AI works, we keep going. Watch the screen now and then.</p>
 </section>
 <section id="screen-now">
 <p class="part">Part 5 of 6 · While it builds</p>
-<h2>What your AI is doing right now</h2>
+<h2>What the AI is doing right now</h2>
 <div class="steps mid">
 <p class="step-num rise" style="--i:0">1</p><p class="title rise" style="--i:0">Reads the house rules</p><p class="text rise" style="--i:0">The rulebook in the project.</p>
 <p class="step-num rise" style="--i:1">2</p><p class="title rise" style="--i:1">Writes the tests</p><p class="text rise" style="--i:1"><span class="chip red">FAILED</span> They fail first. Red is good.</p>
@@ -485,21 +489,21 @@ th { font-weight: 600; }
 <p class="step-num rise" style="--i:5">6</p><p class="title rise" style="--i:5">Opens the page and looks</p><p class="text rise" style="--i:5">Like you would.</p>
 <p class="step-num rise" style="--i:6">7</p><p class="title rise" style="--i:6">A second AI reviews</p><p class="text rise" style="--i:6">Fresh eyes on the changes.</p>
 </div>
-<p class="lead">Peek at your screen: which step is yours on?</p>
+<p class="lead">Look at the screen: which step is it on?</p>
 </section>
 <section id="look" class="dark">
 <p class="part">Part 6 of 6 · Look and refine</p>
-<h1 class="mid">Your app is ready.<br>Now look at it like a user.</h1>
+<h1 class="mid">Our app is ready — or nearly.<br>Now look at it like a user.</h1>
 </section>
 <section id="try-local">
 <p class="part">Part 6 of 6 · Look and refine</p>
-<h2>Try it on your laptop.</h2>
+<h2>Try it on the laptop.</h2>
 <div class="flow mid">
 <div class="card rise" style="--i:0; padding:32px"><p class="step-num">1</p><p class="label">Start</p><p class="code">make up</p><p class="text">Docker starts all three rooms.</p></div>
 <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 36" aria-hidden="true"><polygon points="0,11 32,11 32,0 56,18 32,36 32,25 0,25" fill="#E8743B"/></svg>
 <div class="card rise" style="--i:1; padding:32px; flex:1.5"><p class="step-num">2</p><p class="label">Open</p><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">localhost:5173</span></div><img src="starter-app.png" alt="The starter app in a browser: the title “AI Coding Workshop” and one button"></div></div>
 <svg class="arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 36" aria-hidden="true"><polygon points="0,11 32,11 32,0 56,18 32,36 32,25 0,25" fill="#E8743B"/></svg>
-<div class="card rise" style="--i:2; padding:32px"><p class="step-num">3</p><p class="label">Change it</p><p class="say">“Make the button blue.”</p><p class="text">The page reloads by itself.</p></div>
+<div class="card rise" style="--i:2; padding:32px"><p class="step-num">3</p><p class="label">You call a change</p><p class="say">“Make the button blue.”</p><p class="text">The page reloads by itself.</p></div>
 </div>
 <p class="lead">“localhost” means this computer only. Nobody else can see it yet.</p>
 </section>
@@ -507,10 +511,10 @@ th { font-weight: 600; }
 <p class="part">Part 6 of 6 · Look and refine</p>
 <h2>Look, try, refine.</h2>
 <div class="steps mid">
-<p class="step-num rise" style="--i:0">1</p><p class="title rise" style="--i:0">Open your app</p><p class="text rise" style="--i:0">Does it do what you planned?</p>
+<p class="step-num rise" style="--i:0">1</p><p class="title rise" style="--i:0">Try it together</p><p class="text rise" style="--i:0">Does it do what we planned?</p>
 <p class="step-num rise" style="--i:1">2</p><p class="title rise" style="--i:1">One change at a time</p><p class="text rise" style="--i:1"><span class="say">“Make it look good on a phone.”</span></p>
 <p class="step-num rise" style="--i:2">3</p><p class="title rise" style="--i:2">Something broke?</p><p class="text rise" style="--i:2"><span class="say">“The check fails. Fix the first error.”</span></p>
-<p class="step-num rise" style="--i:3">4</p><p class="title rise" style="--i:3">Show &amp; tell</p><p class="text rise" style="--i:3"><span class="say">“Ask the reviewer to review my changes.”</span> Then show us.</p>
+<p class="step-num rise" style="--i:3">4</p><p class="title rise" style="--i:3">Second opinion</p><p class="text rise" style="--i:3"><span class="say">“Ask the reviewer to review my changes.”</span> Then you decide: done, or one more change?</p>
 </div>
 </section>
 <section id="go-online">
