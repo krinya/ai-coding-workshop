@@ -43,6 +43,27 @@ the big screen. The slides' timing and wording are in [the speaker notes](../sli
 4. **Close the loop.** Tick the boxes on #21. The closed tickets, with their comments, are the
    record of who decided what.
 
+## What the dry run measured (2026-12-07)
+
+The same prompts, run headless in a second clone, with each decision ticket's recommendation:
+
+| Ticket | Build time | Result |
+| --- | --- | --- |
+| #12 format and table | ~4 min | green; reviewer agent ran |
+| #13 paste → AI → preview | ~11 min | green; the real AI gives grams/ml in ~5–7 s |
+| #14 save, list, recipe page | ~7 min | green |
+
+About 22 minutes for the three, so #15 fits in the 40-minute block only if nothing stalls. Each
+ticket also hit ~10 commands no allow list can sensibly cover (shell loops, inline Python, `sed -i`):
+on stage each one is an approval prompt. Approve and narrate them ("it wants to run a script — this is
+where I stay in charge"), or switch Claude Code to a more permissive mode before you start.
+
+Worth showing on stage: pasting an American cookie recipe, the AI added "salt — as needed" that
+the original doesn't have. The preview (#9) is where a person catches that.
+
+The backup copy is `~/project_p/recipe-collector-backup` (#12–#14 built, its own database). To switch
+to it: `make down` in the live clone, `make up` in the backup, sign in as `demo`.
+
 ## If something goes wrong
 
 | Symptom | Do |
