@@ -11,7 +11,7 @@ the big screen. The slides' timing and wording are in [the speaker notes](../sli
       `make restart`, then <http://localhost:8000/api/health> shows the LLM key as set.
 - [ ] Build a **backup copy** in a second folder: run #12–#14 there once, so you can switch to it if
       the live build stalls. Don't debug on stage.
-- [ ] Have two or three real recipes ready to paste — one Hungarian with "bögre", one American with
+- [ ] Have two or three real recipes ready to paste — one Dutch with "kopjes", one American with
       cups and °F, one that is clearly not a recipe.
 - [ ] Browser tabs: the pinned [board (#21)](https://github.com/krinya/ai-coding-workshop/issues/21),
       the app at <http://localhost:5173>. Terminal font large.
@@ -37,7 +37,7 @@ the big screen. The slides' timing and wording are in [the speaker notes](../sli
    Then #13 (the main one: paste → format → preview), then #14. #15 if time allows. Narrate while it
    works; slide 24 is the map.
 
-3. **Try and refine** (slides 25–27, ~30 min). Sign in as `demo`, paste the Hungarian recipe, check
+3. **Try and refine** (slides 25–27, ~30 min). Sign in as `demo`, paste the Dutch recipe, check
    the grams and millilitres. Then the room picks one `refine-menu` ticket (#16–#20).
 
 4. **Close the loop.** Tick the boxes on #21. The closed tickets, with their comments, are the

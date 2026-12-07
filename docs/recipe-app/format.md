@@ -10,7 +10,7 @@ the ticket comment wins and this page is updated to match.
 
 | Field | Type | Rule |
 | --- | --- | --- |
-| `title` | text | English; may keep the dish's own name in brackets: "Palacsinta (Hungarian thin pancakes)" |
+| `title` | text | English; may keep the dish's own name in brackets: "Pannenkoeken (Dutch pancakes)" |
 | `description` | text or empty | one or two sentences |
 | `servings` | whole number or empty | |
 | `total_minutes` | whole number or empty | prep + cooking |
@@ -41,12 +41,12 @@ Only these: `g`, `kg`, `ml`, `l`, `piece`, `°C`, `cm` — or empty.
 
 ## Example
 
-Pasted: *"Palacsinta. 2 tojás, 2 bögre liszt, 2 bögre tej, csipet só. Keverd össze, süsd vékonyra."*
+Pasted: *"Pannenkoeken. 2 eieren, 2 kopjes bloem, 2 kopjes melk, snufje zout. Alles door elkaar mengen, dun bakken in de pan."*
 
 ```json
 {
-  "title": "Palacsinta (Hungarian thin pancakes)",
-  "description": "Thin pancakes, rolled with jam or cottage cheese.",
+  "title": "Pannenkoeken (Dutch pancakes)",
+  "description": "Thin Dutch pancakes, with syrup or powdered sugar.",
   "servings": 4,
   "total_minutes": 30,
   "ingredients": [
@@ -60,7 +60,7 @@ Pasted: *"Palacsinta. 2 tojás, 2 bögre liszt, 2 bögre tej, csipet só. Keverd
     "Stir in the flour and salt until smooth.",
     "Fry thin pancakes in a hot, lightly oiled pan."
   ],
-  "tags": ["dessert", "hungarian"],
-  "original_text": "Palacsinta. 2 tojás, 2 bögre liszt, 2 bögre tej, csipet só. Keverd össze, süsd vékonyra."
+  "tags": ["dessert", "dutch"],
+  "original_text": "Pannenkoeken. 2 eieren, 2 kopjes bloem, 2 kopjes melk, snufje zout. Alles door elkaar mengen, dun bakken in de pan."
 }
 ```
