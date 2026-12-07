@@ -1,0 +1,51 @@
+# Running the recipe build on stage
+
+How the live part of the workshop goes: the room decides in GitHub tickets, Claude Code builds on
+the big screen. The slides' timing and wording are in [the speaker notes](../slides/speaker-notes.md).
+
+## The day before
+
+- [ ] On the `recipe-collector` branch: `make up`, then `make admin u=<you>` and `make user u=demo`.
+      Write the printed passwords down.
+- [ ] `.env` has `LLM_API_KEY` (the `recipe-collector` gateway key) and `LLM_CHAT_MODEL=qwen4`;
+      `make restart`, then <http://localhost:8000/api/health> shows the LLM key as set.
+- [ ] Build a **backup copy** in a second folder: run #12–#14 there once, so you can switch to it if
+      the live build stalls. Don't debug on stage.
+- [ ] Have two or three real recipes ready to paste — one Hungarian with "bögre", one American with
+      cups and °F, one that is clearly not a recipe.
+- [ ] Browser tabs: the pinned [board (#21)](https://github.com/krinya/ai-coding-workshop/issues/21),
+      the app at <http://localhost:5173>. Terminal font large.
+- [ ] `gh auth status` works in the terminal Claude Code runs in — it reads the tickets with `gh`.
+
+## On stage
+
+1. **Decide** (slides 19–22, ~20 min). Open each `decision` ticket (#5–#10) on the screen, read the
+   options and the recommendation, show of hands. Write the comment and close it:
+
+   ```
+   Decision: B — enough to cook from, and we keep the original text.
+   ```
+
+2. **Build** (slides 23–24, ~40 min). In Claude Code, one ticket at a time, in order:
+
+   > Implement issue #12. Read the decision comments on the linked tickets first. Write the tests
+   > first, run them and see them fail, then make them pass. Run make check and fix anything it
+   > reports.
+
+   Then #13 (the main one: paste → format → preview), then #14. #15 if time allows. Narrate while it
+   works; slide 24 is the map.
+
+3. **Try and refine** (slides 25–27, ~30 min). Sign in as `demo`, paste the Hungarian recipe, check
+   the grams and millilitres. Then the room picks one `refine-menu` ticket (#16–#20).
+
+4. **Close the loop.** Tick the boxes on #21. The closed tickets, with their comments, are the
+   record of who decided what.
+
+## If something goes wrong
+
+| Symptom | Do |
+| --- | --- |
+| The AI answer takes more than 30 s | Say "this is the local model thinking"; if it fails, show the backup copy. |
+| `make check` keeps failing on the same error | Tell Claude Code: "the check fails — fix the first error". After two rounds, switch to the backup. |
+| Claude Code asks for approval | Approve it; then add the command to `.claude/settings.json` afterwards. |
+| The gateway is down (Format always fails, also in the backup copy) | Switch to the backup copy and show a recipe formatted earlier. |
