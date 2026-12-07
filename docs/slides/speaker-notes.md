@@ -11,15 +11,15 @@ carry only a few words; the explanation is here.
 
 | Block | Slides | Time |
 |---|---|---|
-| Talk: big picture, the problem, what we build | 1–18 | ~25 min |
-| The room decides the tickets; I send them | 19–24 | ~20 min |
-| While it builds: one slide, then narrate the screen and take questions | 25 | ~40 min |
-| Look, refine with the room's changes, going online | 26–30 | ~30 min |
+| Talk: big picture, the problem, what we build | 1–19 | ~25 min |
+| The room decides the tickets; I start the session and send them | 20–26 | ~20 min |
+| While it builds: one slide, then narrate the screen and take questions | 27 | ~40 min |
+| Look, refine with the room's changes, going online | 28–32 | ~30 min |
 
-**Cut point: slide 24.** After I press enter, the AI works for several minutes; slide 25 explains what is
-happening on the screen. Slide 26 brings everyone back to the app.
+**Cut point: slide 26.** After I press enter, the AI works for several minutes; slide 27 explains what is
+happening on the screen. Slide 28 brings everyone back to the app.
 
-Big one-sentence slides (5, 11, 24, 26) take about 20 seconds: say the line, pause, move on.
+Big one-sentence slides (5, 11, 26, 28) take about 20 seconds: say the line, pause, move on.
 
 The small grey line at the top of each slide (“Part 2 of 6 · The problem”) only shows where we are in the
 talk; the big line is the slide’s title.
@@ -103,33 +103,41 @@ Every web app — Netflix, Instagram, Uber, Gmail — has the same three parts, 
 
 You could just ask an AI to "make me an app", and it would. It works — the first time. The hard part is the tenth change, when something you didn't touch quietly stops working. So we don't start in an empty field. The starter kit is a plot with the foundations poured: the app already runs — today even with sign-in already built — and one command starts all three rooms the same way on every laptop — a tool called Docker, a shipping container for software. The utilities are connected: database, AI and email, ready to use. And there's an inspector who checks every wall the moment it goes up, and points at the exact file and line when something's wrong.
 
-### 18. The AI works inside the safety net.
+### 18. What the AI works inside.
+
+Here's what's actually in that plot — all of it in the repository, ready before we start. Left: the rules it reads. CLAUDE.md is the house rulebook — like the handbook you give a new colleague: where things are, which commands to run, "write the tests first", "secrets never leave the .env file". It rereads it every session. Plus the GitHub tickets you're about to decide, and the recipe format. Middle: the checks it must pass — the inspector. Formatters make the code look the same every time; linters catch common mistakes; type checkers check that every piece fits the next; and three kinds of tests: the backend, the page, and a real browser clicking through it. One command, make check, runs all of it. Right: its tools. Docker starts the whole app the same way on every laptop. A browser it can open to look at the page. A second AI, the reviewer, that only sees the changes. And an allow list: safe commands run without asking me. The key sentence is at the bottom: "done" doesn't mean "the AI says it's done" — it means make check is green.
+
+### 19. The AI works inside the safety net.
 
 This is the heart of it. You describe what you want. The AI writes the code. Then the automatic checks run, in seconds — the main one is tests — you'll see them at work in a few minutes. The AI reads what they found and fixes it. Without the starter kit, the loop stops after step 2: the AI writes something and you find out later whether it works. With it, steps 2 to 4 repeat on their own until everything is green. Then it opens the page to look at it, a second AI reviews the changes, and you decide.
 
 ## Part 4 — Decide and send
 
-### 19. A good plan is half the app.
+### 20. A good plan is half the app.
 
 Now the most important skill of the day: the plan — and you write it, out loud. Remember the ten colleagues. A good plan answers four things. What: who uses it, what they can do, what "done" looks like. With what: does it need the database, email, AI? How: the rules — who may see or change what, and what must never happen. And proof: how will we know it works, in plain words — "2 kopjes bloem comes back as 250 grams". The AI turns each of those sentences into a test. Every answer you give is one the AI doesn't have to guess. Today those questions are already written down for you, as tickets.
 
-### 20. Changing your mind later costs more. With AI too.
+### 21. Changing your mind later costs more. With AI too.
 
 One more thing before we decide. Changing something big later is much harder than deciding it at the start. Moving a wall on the drawing takes an eraser; moving it after the house is built means walls, wiring and plumbing. With AI it's the same: switching the login method of a finished app touches dozens of files, the database and every test. AI makes building fast. It doesn't make rebuilding free. So decide the big things now: who logs in, and where the data lives.
 
-### 21. Today's app: a recipe collector.
+### 22. Today's app: a recipe collector.
 
 Here's what we build. You paste a recipe — from a website, a message from your grandmother, a photo you typed out — in any language. Our own AI, running on the lab's computers, turns it into one standard format: English, grams and millilitres, the same fields every time. You check it and keep it in your collection, or share it with everyone. Sign-in is already done: I make the accounts, there's no email and no sign-up. That leaves the interesting decisions for you. *(Ask: who has a recipe on their phone in another language? Keep it for the try-out at the end.)*
 
-### 22. What we have, and what we build today.
+### 23. What we have, and what we build today.
 
 Here's the app on the restaurant picture from before. *(Point left to right.)* The dining room is the page; the kitchen is the backend; the pantry is the database; and the AI is a supplier the kitchen phones — the browser never talks to it, so the key stays in the kitchen. Everything grey is already there: you can sign in, accounts exist, the database is running, the AI answers, and the checks run on every change. Everything orange is a GitHub ticket, and that's today's work. Look at #13: it touches the page *and* the kitchen — a paste box on the page, and in the kitchen: send the text to the AI, check its answer against our format, try once more if it doesn't fit. Then #14 saves it in the pantry, only for you. And #15, if we have time, lets you share. We build them in that order, because each one stands on the one before.
 
-### 23. Together: decide it, send it.
+### 24. Together: decide it, send it.
 
 The plan is already split into tickets on GitHub — like a to-do list with a comment thread under each item. *(Switch to the pinned board, issue #21.)* Six are decisions: what goes in a recipe, which language, which units, how sharing works, whether we check the AI before saving, and what happens when it fails. Each one has options and my recommendation. We go through them: I read the options, you vote, I write the decision as a comment and close the ticket. Push back on each other — "can someone else delete my recipe?" is exactly the kind of question the AI would otherwise answer for us. Then I send a build ticket to Claude Code: "Implement issue #13". It reads the ticket and every decision you made, then writes the tests first. *(About 15–20 minutes. The order and the exact prompt are in docs/recipe-app/workshop-runbook.md on the recipe-collector branch.)*
 
-### 24. Press enter. Let it work.
+### 25. Start the session.
+
+*(Switch to the terminal and type this, or paste it from the runbook.)* Before any code, I ask it to orient itself — like a new colleague's first hour. Read the rulebook and the docs. Read the board and every decision you just made. Run the checks, so we know we start from green. Then tell us, in five bullets, what's there, what each ticket adds, and the order. And: don't change any code yet. This is our first check on the AI — if its summary gets one of your decisions wrong, we correct it now, not after it has built the wrong thing. *(Read its five bullets out loud with the room.)* Then, one ticket at a time: "Implement issue #12."
+
+### 26. Press enter. Let it work.
 
 *(The cut point.)* Sent. The AI is now working on our app, and that takes a while. One more slide, about what's happening on the screen right now.
 
@@ -139,30 +147,30 @@ The plan is already split into tickets on GitHub — like a to-do list with a co
 
 ## Part 5 — While it builds
 
-### 25. What the AI is doing right now
+### 27. What the AI is doing right now
 
 This is what's happening on the screen while we talk. First it reads the house rules — a file in the project called CLAUDE.md, like the onboarding handbook you give a new colleague; it rereads it every time, so it doesn't forget the rules. Then it writes the tests — your proof, written down — and runs them before anything is built. They fail. That's good: red means the test works and the feature isn't there yet. Then it writes the code and runs the checks. When a check finds a mistake, it points at the exact file and line, and the AI reads that and fixes it — this loop can go round several times. When everything is green, it opens the page in a browser and looks at it. Finally a second AI, which only sees the changes, reviews them with fresh eyes. *(Ask: which step is it on? Then switch to the terminal, narrate it, and take questions while it works.)*
 
 ## Part 6 — Look and refine
 
-### 26. Our app is ready — or nearly. Now look at it like a user.
+### 28. Our app is ready — or nearly. Now look at it like a user.
 
 *(Statement slide — switch to the browser. If the build isn't finished, say so; "nearly" is the honest word.)*
 
-### 27. Try it on the laptop.
+### 29. Try it on the laptop.
 
 The AI has probably started the app already; if not, this is how. `make up` starts all three rooms in Docker — the dining room, the kitchen and the pantry. Open localhost:5173 in the browser: that's our app. Now you call a small change, like "make the button blue", and watch the page reload by itself. One thing to know: "localhost" means *this computer*. Nobody else can open that address — not you, not your phone. We'll come back to that at the end.
 
-### 28. Look, try, refine.
+### 30. Look, try, refine.
 
 Let's try it like a user would. *(Ask for a real recipe from the room — someone's phone, another language — and paste it.)* Does it come back in English, in grams, the way we decided? Then you call the changes, one at a time, as concretely as the plan — "let me scale it for 6 people", not "make it nicer". The `refine-menu` tickets on the board are ready-made options. If something breaks, don't describe the symptom: "the check fails — fix the first error", and let the checker explain. Before we call it done, the reviewer gives a second opinion, and you decide: done, or one more change?
 
-### 29. Put it online: same box, different computer.
+### 31. Put it online: same box, different computer.
 
 *(After refining, before the closing slide.)* Last question: how do other people use our app? On my laptop it's three boxes in Docker, and only I can see it. To put it online, we pack it into one box — the page built once, served by the kitchen — and give it a real database in the cloud. I use Azure; any place that runs Docker works the same way. Then you get a real https address that anyone can open, on any phone. *(If you deployed a demo before the workshop: show its address — or a QR code — and let people open it on their phones.)* The steps are written down in the repo, in docs/deploy-azure.md, and you can ask the AI to follow them. Expect about an hour the first time. And it costs a little money while it runs, so delete it when you're done.
 
 **Before the workshop, if you want to show a live one:** follow docs/deploy-azure.md for a small demo app (about $18/month while it exists: database ~$13, registry ~$5, the app itself almost free when idle). Run `az containerapp update … --min-replicas 1` before the session so the first visitor doesn't wait 10–20 seconds. Afterwards: `az group delete -n <resource group>`.
 
-### 30. The skill is no longer typing code.
+### 32. The skill is no longer typing code.
 
 If you remember one thing: the bottleneck has moved. Typing code is now the easy part. What matters is setting up the environment, describing exactly what you want, and having a way to check that you got it — that's what the starter kit gives you. The repository stays online, so you can keep building after today. Thank you!

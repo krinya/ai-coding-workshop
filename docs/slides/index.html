@@ -415,6 +415,16 @@ th { font-weight: 600; }
 <div class="card rise" style="--i:2"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg><p class="label">Inspector</p><p class="text">Checks every change. Points at the file and line.</p></div>
 </div>
 </section>
+<section id="environment">
+<p class="part">Part 3 of 6 · What we build today</p>
+<h2>What the AI works inside.</h2>
+<div class="cards mid" style="gap:24px; align-items:stretch">
+<div class="card rise" style="--i:0; flex:1; padding:28px; gap:8px"><p class="label">Rules it reads</p><h3 style="font-size:34px">The rulebook</h3><ul style="padding:0; margin:8px 0 0; display:flex; flex-direction:column; gap:14px"><li style="list-style:none; display:flex; flex-direction:column; gap:2px"><span style="font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; color:#14213D">CLAUDE.md</span><span style="font-size:24px; line-height:1.3; color:#4A5568">House rules: layout, commands, “tests first”, secrets stay in .env</span></li><li style="list-style:none; display:flex; flex-direction:column; gap:2px"><span style="font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; color:#14213D">GitHub tickets</span><span style="font-size:24px; line-height:1.3; color:#4A5568">What to build, and the room’s decisions</span></li><li style="list-style:none; display:flex; flex-direction:column; gap:2px"><span style="font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; color:#14213D">docs/recipe-app/</span><span style="font-size:24px; line-height:1.3; color:#4A5568">The app and its standard recipe format</span></li></ul></div>
+<div class="card rise" style="--i:1; flex:1; padding:28px; gap:8px"><p class="label">Checks it must pass</p><h3 style="font-size:34px">The inspector</h3><ul style="padding:0; margin:8px 0 0; display:flex; flex-direction:column; gap:14px"><li style="list-style:none; display:flex; flex-direction:column; gap:2px"><span style="font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; color:#14213D">Ruff · Prettier</span><span style="font-size:24px; line-height:1.3; color:#4A5568">Formatting, the same every time</span></li><li style="list-style:none; display:flex; flex-direction:column; gap:2px"><span style="font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; color:#14213D">Ruff · oxlint</span><span style="font-size:24px; line-height:1.3; color:#4A5568">Linters: common mistakes</span></li><li style="list-style:none; display:flex; flex-direction:column; gap:2px"><span style="font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; color:#14213D">mypy · tsc</span><span style="font-size:24px; line-height:1.3; color:#4A5568">Types: does every piece fit?</span></li><li style="list-style:none; display:flex; flex-direction:column; gap:2px"><span style="font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; color:#14213D">pytest · Vitest · Playwright</span><span style="font-size:24px; line-height:1.3; color:#4A5568">Tests: backend, page, the real browser</span></li><li style="list-style:none; display:flex; flex-direction:column; gap:2px"><span style="font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; color:#14213D">make check</span><span style="font-size:24px; line-height:1.3; color:#4A5568">All of it, one command</span></li></ul></div>
+<div class="card rise" style="--i:2; flex:1; padding:28px; gap:8px"><p class="label">Tools it can use</p><h3 style="font-size:34px">The toolbox</h3><ul style="padding:0; margin:8px 0 0; display:flex; flex-direction:column; gap:14px"><li style="list-style:none; display:flex; flex-direction:column; gap:2px"><span style="font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; color:#14213D">Docker</span><span style="font-size:24px; line-height:1.3; color:#4A5568">The whole app, one command, every laptop</span></li><li style="list-style:none; display:flex; flex-direction:column; gap:2px"><span style="font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; color:#14213D">Playwright browser</span><span style="font-size:24px; line-height:1.3; color:#4A5568">Opens the page and looks</span></li><li style="list-style:none; display:flex; flex-direction:column; gap:2px"><span style="font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; color:#14213D">reviewer agent</span><span style="font-size:24px; line-height:1.3; color:#4A5568">A second AI with fresh eyes</span></li><li style="list-style:none; display:flex; flex-direction:column; gap:2px"><span style="font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; color:#14213D">/check · format hook</span><span style="font-size:24px; line-height:1.3; color:#4A5568">Fix-until-green loop; formats every edit</span></li><li style="list-style:none; display:flex; flex-direction:column; gap:2px"><span style="font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:600; color:#14213D">Allow list</span><span style="font-size:24px; line-height:1.3; color:#4A5568">Safe commands run without asking</span></li></ul></div>
+</div>
+<p class="muted" style="font-size:26px">All of it is in the repo, ready before we start. The AI can’t skip it: “done” means <span style="font-family:'JetBrains Mono', monospace">make check</span> is green.</p>
+</section>
 <section id="loop">
 <p class="part">Part 3 of 6 · What we build today</p>
 <h2>The AI works inside the safety net.</h2>
@@ -486,6 +496,19 @@ th { font-weight: 600; }
 <p class="step-num rise" style="--i:2">3</p><p class="title rise" style="--i:2">It reads your decisions</p><p class="text rise" style="--i:2">Then tests first, checks, fixes, until green.</p>
 </div>
 <p class="link"><a href="https://github.com/krinya/ai-coding-workshop/issues/21">github.com/krinya/ai-coding-workshop/issues/21</a></p>
+</section>
+<section id="start-session">
+<p class="part">Part 4 of 6 · Decide and send</p>
+<h2>Start the session.</h2>
+<p class="lead" style="font-size:34px">The first thing I type into Claude Code — before any code:</p>
+<pre class="code rise mid" style="--i:0; font-size:27px; white-space:pre-wrap; margin:0">We are building the recipe collector in this repo (branch recipe-collector).
+1. Read CLAUDE.md and docs/recipe-app/.
+2. Read the board, issue #21, and the decision tickets #5–#10
+   with their comments (gh issue view &lt;n&gt; --comments).
+3. Run make check and tell me whether it is green.
+Then tell us, in five bullets: what is already built, what each open
+ticket adds, and the order you will build them in. Don’t change any code yet.</pre>
+<p class="lead" style="font-size:34px">Then, one ticket at a time: <span class="say">“Implement issue #12. Read the decision comments first. Tests first, then make check.”</span></p>
 </section>
 <section id="cut" class="accent">
 <p class="part">Part 4 of 6 · Decide and send</p>
