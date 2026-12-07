@@ -24,6 +24,8 @@ class Settings(BaseSettings):
     app_name: str = "AI Coding Workshop"
     environment: str = "development"
     cors_origins: list[str] = ["http://localhost:5173"]
+    # Send the sign-in cookie over HTTPS only. Turn on when the app is served over HTTPS.
+    session_cookie_secure: bool = False
 
     # PostgreSQL. This is the address from your machine; docker compose overrides it with the
     # in-network address for the backend container.

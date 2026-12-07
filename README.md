@@ -39,7 +39,8 @@ make setup     # creates .env, installs dependencies and Playwright's browser
 make up        # starts Postgres + backend + frontend in Docker
 ```
 
-- App: <http://localhost:5173>
+- App: <http://localhost:5173> — sign in with a user from `make user u=<name>` (there is no
+  sign-up page; an admin creates every account)
 - API docs (Swagger): <http://localhost:8000/docs>
 - Health check: <http://localhost:8000/api/health> — shows whether the database is reachable and
   your LLM and email keys are set
@@ -71,6 +72,9 @@ Run `make` to see them all. The ones you need:
 | --- | --- |
 | `make up` / `make down` | Start / stop the stack |
 | `make migration m="..."` / `make migrate` | Create a migration from changed models / apply it |
+| `make user u=anna` / `make admin u=kristof` | Create a user / an admin; prints its password once |
+| `make password u=anna` | Give a user a new password (signs them out everywhere) |
+| `make users` | List the users |
 | `make api-types` | Regenerate the frontend's API types after a backend change |
 | `make test` | Unit tests: backend (pytest) and frontend (Vitest) |
 | `make e2e` | Browser tests (Playwright) |
@@ -98,11 +102,14 @@ backend/
   app/main.py        FastAPI app; routes live under /api
   app/config.py      settings, read from .env
   app/db.py          database engine, session dependency
-  app/models.py      table models
+  app/models.py      table models (users, sign-in sessions, ...)
+  app/auth.py        sign-in: password hashing, sessions, the CurrentUser dependency
+  app/users.py       command line for admins: create users, set passwords (make user)
   migrations/        Alembic migrations
   tests/             pytest; conftest.py gives each test a clean database
 frontend/
   src/App.tsx        the page (App.test.tsx: its component test)
+  src/LoginForm.tsx  the sign-in form, shown when nobody is signed in
   src/api/           typed API client + generated types (schema.d.ts — do not edit)
   e2e/               Playwright browser tests
   vite.config.ts     dev server; proxies /api to the backend

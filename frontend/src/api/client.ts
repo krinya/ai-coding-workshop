@@ -5,6 +5,9 @@
 //   data?.status  // typed from the FastAPI response model
 import createClient from 'openapi-fetch'
 
-import type { paths } from './schema'
+import type { components, paths } from './schema'
 
 export const api = createClient<paths>({ baseUrl: '' })
+
+// The signed-in user, as `GET /api/me` returns it
+export type User = components['schemas']['UserOut']

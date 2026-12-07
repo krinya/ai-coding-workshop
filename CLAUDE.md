@@ -38,6 +38,10 @@ with Docker Compose. Keep it simple — participants should be able to read ever
   generated schema, never from a hand-written copy.
 - **Database access goes through `SessionDep`** in a route, and every schema change through a
   migration — never `Base.metadata.create_all`.
+- **Sign-in.** Every route that reads or changes a user's data takes `user: CurrentUser`
+  (`app/auth.py`; 401 when nobody is signed in) and only touches that user's rows. Users are
+  created only by an admin with `make user` / `make admin` — no sign-up endpoint. Never return a
+  `User` row or its `password_hash` from the API: respond with a Pydantic model such as `UserOut`.
 - **Secrets live in `.env` only.** Never read, print or commit `.env`. A new setting gets a typed
   field in `backend/app/config.py` and a line in `.env.example`. Keys are `SecretStr`; call
   `.get_secret_value()` only where the key is used.

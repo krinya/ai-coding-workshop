@@ -1,7 +1,7 @@
 # Run `make` or `make help` to list the targets.
 .DEFAULT_GOAL := help
 .PHONY: help setup up down logs restart db dev-backend dev-frontend migrate migration \
-        api-types lint format typecheck test coverage e2e check clean
+        user admin password users api-types lint format typecheck test coverage e2e check clean
 
 BACKEND  := cd backend &&
 FRONTEND := cd frontend &&
@@ -48,7 +48,23 @@ migration: db ## Create a migration from changed models: make migration m="add n
 	@test -n "$(m)" || (echo 'Usage: make migration m="describe the change"' && exit 1)
 	$(BACKEND) uv run alembic upgrade head
 	$(BACKEND) uv run alembic revision --autogenerate -m "$(m)"
-	$(BACKEND) uv run ruff format migrations
+	$(BACKEND) uv run ruff check --fix --quiet migrations; uv run ruff format migrations
+
+# ── Users (there is no sign-up page: an admin creates every user) ─────────────
+user: migrate ## Create a user and print its password once: make user u=anna
+	@test -n "$(u)" || (echo 'Usage: make user u=<username>' && exit 1)
+	$(BACKEND) uv run python -m app.users create "$(u)"
+
+admin: migrate ## Create an admin and print its password once: make admin u=kristof
+	@test -n "$(u)" || (echo 'Usage: make admin u=<username>' && exit 1)
+	$(BACKEND) uv run python -m app.users create "$(u)" --admin
+
+password: migrate ## Give a user a new password (signs them out): make password u=anna
+	@test -n "$(u)" || (echo 'Usage: make password u=<username>' && exit 1)
+	$(BACKEND) uv run python -m app.users set-password "$(u)"
+
+users: migrate ## List the users
+	$(BACKEND) uv run python -m app.users list
 
 # ── Quality ──────────────────────────────────────────────────────────────────
 api-types: ## Regenerate the frontend's API types from the backend

@@ -5,6 +5,8 @@ import { defineConfig, devices } from '@playwright/test'
 // backend and frontend itself (Postgres must be running: `make db`).
 export default defineConfig({
   testDir: './e2e',
+  // Creates the user the tests sign in as (needs `uv` and Postgres, like the backend below)
+  globalSetup: './e2e/global-setup.ts',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
