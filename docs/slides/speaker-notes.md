@@ -12,7 +12,7 @@ carry only a few words; the explanation is here.
 | Block | Slides | Time |
 |---|---|---|
 | Talk: big picture, the problem, what we build | 1–18 | ~25 min |
-| The room picks an idea and decides the plan; I send it | 19–23 | ~20 min |
+| The room decides the tickets; I send them | 19–23 | ~20 min |
 | While it builds: one slide, then narrate the screen and take questions | 24 | ~40 min |
 | Look, refine with the room's changes, going online | 25–29 | ~30 min |
 
@@ -27,7 +27,7 @@ talk; the big line is the slide’s title.
 **Before the workshop:** the starter running (`make up`), Claude Code open in the project, http://localhost:5173
 open in the browser, terminal font large. The project's `.claude/settings.json` lets Claude Code run `make`,
 `uv`, `npm`, `docker` and the browser without asking, so the build does not stop on approval prompts. Have a
-second copy where you already built a guestbook, in case the live build stalls.
+second copy where you already built the recipe tickets (#12–#14), in case the live build stalls.
 
 ## Part 1 — The big picture
 
@@ -69,7 +69,7 @@ Before we trust it with anything, know its weak spots — and notice they all co
 
 ### 10. Imagine ten expert colleagues who do exactly what you ask.
 
-Here's how I think about working with it. Imagine ten expert colleagues. Brilliant, fast, never tired. But they do exactly what you ask — nothing more. If you say "make me a booking page", they'll each guess: which tools, which fields, who can see what. Ten experts, ten different apps, and probably none of them is the one you had in mind. If you say who books what, what must never happen, and how to prove it works — you get the app you wanted. Whatever you leave out, they decide for you.
+Here's how I think about working with it. Imagine ten expert colleagues. Brilliant, fast, never tired. But they do exactly what you ask — nothing more. If you say "make me a recipe app", they'll each guess: which fields, which language, cups or grams, who can see what. Ten experts, ten different apps, and probably none of them is the one you had in mind. If you say "any language in, English and grams out, nobody sees my recipes unless I share them, and prove it with tests" — you get the app you wanted. That is the app we build today. Whatever you leave out, they decide for you.
 
 ## Part 2 — The problem
 
@@ -89,7 +89,7 @@ And that changes what the job is. Less typing, more of this: set up the environm
 
 ### 14. Let's build a real web app. Together, with AI.
 
-So instead of talking about AI, we build something with it. A real web app that runs in a browser, with a page, a server behind it and a database. We've done the big picture and the problem; now we zoom in: what a web app is, and how the AI builds one safely. Then you decide what we build, the AI does the typing, and together we check that it really works.
+So instead of talking about AI, we build something with it. A real web app that runs in a browser, with a page, a server behind it and a database. We've done the big picture and the problem; now we zoom in: what a web app is, and how the AI builds one safely. Today that is a recipe collector. You decide how it works, the AI does the typing, and together we check that it really works.
 
 ### 15. A website shows you something. A web app does something for you.
 
@@ -101,7 +101,7 @@ Every web app — Netflix, Instagram, Uber, Gmail — has the same three parts, 
 
 ### 17. Don't start in an empty field.
 
-You could just ask an AI to "make me an app", and it would. It works — the first time. The hard part is the tenth change, when something you didn't touch quietly stops working. So we don't start in an empty field. The starter kit is a plot with the foundations poured: the app already runs, and one command starts all three rooms the same way on every laptop — a tool called Docker, a shipping container for software. The utilities are connected: database, AI and email, ready to use. And there's an inspector who checks every wall the moment it goes up, and points at the exact file and line when something's wrong.
+You could just ask an AI to "make me an app", and it would. It works — the first time. The hard part is the tenth change, when something you didn't touch quietly stops working. So we don't start in an empty field. The starter kit is a plot with the foundations poured: the app already runs — today even with sign-in already built — and one command starts all three rooms the same way on every laptop — a tool called Docker, a shipping container for software. The utilities are connected: database, AI and email, ready to use. And there's an inspector who checks every wall the moment it goes up, and points at the exact file and line when something's wrong.
 
 ### 18. The AI works inside the safety net.
 
@@ -111,19 +111,19 @@ This is the heart of it. You describe what you want. The AI writes the code. The
 
 ### 19. A good plan is half the app.
 
-Now the most important skill of the day: the plan — and you write it, out loud. Remember the ten colleagues. A good plan answers four things. What: who uses it, what they can do, what "done" looks like. With what: does it need the database, email, AI? How: the rules — who may see or change what, and what must never happen. And proof: how will we know it works, in plain words — "my message is still there after a refresh". The AI turns each of those sentences into a test. Every answer you give is one the AI doesn't have to guess. *(Type the room's answers into a plan file on the big screen as they come.)*
+Now the most important skill of the day: the plan — and you write it, out loud. Remember the ten colleagues. A good plan answers four things. What: who uses it, what they can do, what "done" looks like. With what: does it need the database, email, AI? How: the rules — who may see or change what, and what must never happen. And proof: how will we know it works, in plain words — "2 bögre of flour comes back as 250 grams". The AI turns each of those sentences into a test. Every answer you give is one the AI doesn't have to guess. Today those questions are already written down for you, as tickets.
 
 ### 20. Changing your mind later costs more. With AI too.
 
 One more thing before we decide. Changing something big later is much harder than deciding it at the start. Moving a wall on the drawing takes an eraser; moving it after the house is built means walls, wiring and plumbing. With AI it's the same: switching the login method of a finished app touches dozens of files, the database and every test. AI makes building fast. It doesn't make rebuilding free. So decide the big things now: who logs in, and where the data lives.
 
-### 21. Ideas to get you started
+### 21. Today's app: a recipe collector.
 
-Here are four we could build. The guestbook is the simplest. The quiz and the notes use the AI. The stretch one also sends email. The best projects, though, come from your own work: a small annoying task you'd like a tool for. *(Take suggestions, then a show of hands. If the room can't decide in a minute, take the guestbook.)*
+Here's what we build. You paste a recipe — from a website, a message from your grandmother, a photo you typed out — in any language. Our own AI, running on the lab's computers, turns it into one standard format: English, grams and millilitres, the same fields every time. You check it and keep it in your collection, or share it with everyone. Sign-in is already done: I make the accounts, there's no email and no sign-up. That leaves the interesting decisions for you. *(Ask: who has a recipe on their phone in another language? Keep it for the try-out at the end.)*
 
-### 22. Together: plan it, send it.
+### 22. Together: decide it, send it.
 
-Now we put it together. You voted for the idea. Now the plan: I ask the four questions from before — what, with what, how, proof — and type your answers on the screen. Push back on each other: "who can delete a message?" is exactly the kind of question the AI would otherwise answer for us. When the plan reads right, I paste it into Claude Code and press enter. *(About 10–15 minutes. End the plan with: "Write the tests first, run them and see them fail, then make them pass. Run make check and fix anything it reports.")*
+The plan is already split into tickets on GitHub — like a to-do list with a comment thread under each item. *(Switch to the pinned board, issue #21.)* Six are decisions: what goes in a recipe, which language, which units, how sharing works, whether we check the AI before saving, and what happens when it fails. Each one has options and my recommendation. We go through them: I read the options, you vote, I write the decision as a comment and close the ticket. Push back on each other — "can someone else delete my recipe?" is exactly the kind of question the AI would otherwise answer for us. Then I send a build ticket to Claude Code: "Implement issue #13". It reads the ticket and every decision you made, then writes the tests first. *(About 15–20 minutes. The order and the exact prompt are in docs/recipe-app/workshop-runbook.md on the recipe-collector branch.)*
 
 ### 23. Press enter. Let it work.
 
@@ -151,7 +151,7 @@ The AI has probably started the app already; if not, this is how. `make up` star
 
 ### 27. Look, try, refine.
 
-Let's try it like a user would: does it do what we planned? *(Ask the room to tell you what to click and type.)* Then you call the changes, one at a time, as concretely as the plan — "make it look good on a phone", not "make it nicer". If something breaks, don't describe the symptom: "the check fails — fix the first error", and let the checker explain. Before we call it done, the reviewer gives a second opinion, and you decide: done, or one more change?
+Let's try it like a user would. *(Ask for a real recipe from the room — someone's phone, another language — and paste it.)* Does it come back in English, in grams, the way we decided? Then you call the changes, one at a time, as concretely as the plan — "let me scale it for 6 people", not "make it nicer". The `refine-menu` tickets on the board are ready-made options. If something breaks, don't describe the symptom: "the check fails — fix the first error", and let the checker explain. Before we call it done, the reviewer gives a second opinion, and you decide: done, or one more change?
 
 ### 28. Put it online: same box, different computer.
 
