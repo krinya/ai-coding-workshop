@@ -111,7 +111,7 @@ This is the heart of it. You describe what you want. The AI writes the code. The
 
 ### 19. A good plan is half the app.
 
-Now the most important skill of the day: the plan — and you write it, out loud. Remember the ten colleagues. A good plan answers four things. What: who uses it, what they can do, what "done" looks like. With what: does it need the database, email, AI? How: the rules — who may see or change what, and what must never happen. And proof: how will we know it works, in plain words — "2 bögre of flour comes back as 250 grams". The AI turns each of those sentences into a test. Every answer you give is one the AI doesn't have to guess. Today those questions are already written down for you, as tickets.
+Now the most important skill of the day: the plan — and you write it, out loud. Remember the ten colleagues. A good plan answers four things. What: who uses it, what they can do, what "done" looks like. With what: does it need the database, email, AI? How: the rules — who may see or change what, and what must never happen. And proof: how will we know it works, in plain words — "2 kopjes bloem comes back as 250 grams". The AI turns each of those sentences into a test. Every answer you give is one the AI doesn't have to guess. Today those questions are already written down for you, as tickets.
 
 ### 20. Changing your mind later costs more. With AI too.
 
