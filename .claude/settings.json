@@ -1,6 +1,30 @@
 {
   "permissions": {
-    "deny": ["Read(./.env)", "Edit(./.env)", "Write(./.env)"]
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(make:*)",
+      "Bash(uv:*)",
+      "Bash(npm:*)",
+      "Bash(npx:*)",
+      "Bash(node:*)",
+      "Bash(docker:*)",
+      "Bash(docker compose:*)",
+      "Bash(curl:*)",
+      "Bash(cd:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "mcp__playwright",
+      "WebFetch",
+      "WebSearch"
+    ],
+    "deny": ["Read(./.env)", "Edit(./.env)", "Write(./.env)", "Bash(git push:*)"]
   },
   "enabledMcpjsonServers": ["playwright"],
   "hooks": {
