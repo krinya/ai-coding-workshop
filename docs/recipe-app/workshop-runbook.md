@@ -16,6 +16,8 @@ the big screen. The slides' timing and wording are in [the speaker notes](../sli
 - [ ] Browser tabs: the pinned [board (#21)](https://github.com/krinya/ai-coding-workshop/issues/21),
       the app at <http://localhost:5173>. Terminal font large.
 - [ ] `gh auth status` works in the terminal Claude Code runs in — it reads the tickets with `gh`.
+- [ ] Open Claude Code once in the folder you will use on stage and accept the **trust** dialog.
+      Until you do, Claude Code ignores the project's allow list and asks before every command.
 
 ## On stage
 

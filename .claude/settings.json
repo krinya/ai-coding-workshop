@@ -20,6 +20,9 @@
       "Bash(git log:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
+      "Bash(gh issue view:*)",
+      "Bash(gh issue list:*)",
+      "mcp__github__issue_read",
       "mcp__playwright",
       "WebFetch",
       "WebSearch"
